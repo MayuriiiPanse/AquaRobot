@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AquaBot Dashboard</title>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <!-- Scripts -->
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <!-- Header / Topnav -->
+  <header class="app-header">
+    <div class="brand">
+      <span class="logo">🤖</span>
+      <div>
+        <h1 class="title">AquaBot</h1>
+        <p class="subtitle">Amphibious Smart Water Cleaning</p>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="#dashboard">Dashboard</a>
+      <a href="#analytics">Analytics</a>
+      <a href="#controls">Controls</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Hero + Stats -->
+    <section class="hero card" id="dashboard">
+      <div class="hero-left">
+        <h2 class="section-title">AquaBot Dashboard</h2>
+        <p class="muted">Surface + Submerged cleaning • AI classification • IoT telemetry</p>
+
+        <div class="grid-3 gap">
+          <div class="panel">
+            <div class="panel-head">
+              <h4>Plant Bin</h4>
+              <span id="plantsText" class="panel-val">0%</span>
+            </div>
+            <div class="progress"><div class="bar" id="plantsBar"></div></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h4>Plastic Bin</h4>
+              <span id="plasticText" class="panel-val">0%</span>
+            </div>
+            <div class="progress"><div class="bar" id="plasticBar"></div></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h4>Glass Bin</h4>
+              <span id="glassText" class="panel-val">0%</span>
+            </div>
+            <div class="progress"><div class="bar" id="glassBar"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-right">
+        <div class="stat card stat-good">
+          <span class="label">Battery</span>
+          <span id="batteryText" class="value">--%</span>
+        </div>
+        <div class="stat card">
+          <span class="label">Depth</span>
+          <span id="depthText" class="value">-- m</span>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Controls + Chat -->
+    <section class="grid-2 gap">
+      <section class="card" id="controls">
+        <h3 class="section-title">Connectivity</h3>
+        <div class="btn-row">
+          <button class="chip" id="btBtn">Bluetooth</button>
+          <button class="chip" id="wifiBtn">Wi‑Fi</button>
+          <button class="chip" id="rfBtn">Radio (RF)</button>
+        </div>
+
+        <h3 class="section-title space-top">Controller</h3>
+        <div class="btn-row">
+          <button class="btn primary" id="autoBtn">Auto</button>
+          <button class="btn purple" id="manualBtn">Manual</button>
+          <button class="btn danger" id="returnBtn">Return to Dock</button>
+        </div>
+
+        <label class="switch space-top">
+          <input type="checkbox" id="lightToggle" />
+          <span class="slider"></span>
+          <span class="switch-label">Headlight</span>
+        </label>
+
+        <div class="select-row space-top">
+          <label for="nagarNigamSelect">Municipal Corp</label>
+          <select id="nagarNigamSelect">
+            <option value="">Select…</option>
+            <option value="IMC">Indore Municipal Corporation (IMC)</option>
+            <option value="BMC">Brihanmumbai Municipal Corporation (BMC)</option>
+            <option value="DMC">Delhi Municipal Corporation (DMC)</option>
+          </select>
+        </div>
+        <p id="nagarNigamInfo" class="info muted"></p>
+      </section>
+
+      <section class="card">
+        <div class="media">
+          <div class="media-box">Live Stream</div>
+          <div class="media-actions">
+            <button class="btn primary" id="openStreamBtn">Open stream</button>
+            <button class="btn" id="snapBtn">Snapshot</button>
+          </div>
+        </div>
+
+        <div class="chatbot">
+          <div class="chat-header">Aqua Bot AI</div>
+          <div class="chat-box" id="chatBox">
+            <p><strong>Bot:</strong> Ask about pollution, pH, or depth.</p>
+          </div>
+          <div class="chat-input">
+            <input type="text" id="userMsg" placeholder="Type a message…" />
+            <button class="btn primary" id="sendBtn">Send</button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- IMAGE GALLERY -->
+    <section class="gallery card" id="gallery">
+      <h3 class="section-title">AQUABOT PROTOTYPE GALLERY</h3>
+      <div class="gallery-row">
+        <img src="./assets/robo1.jpg" alt="Aqua Bot 1" />
+        <img src="./assets/robo2.jpg" alt="Aqua Bot 2" />
+      </div>
+      <section class="aqua-bots"></section>
+    </section>
+
+    <!-- Analytics: Pollution + Map with style switch -->
+    <section class="card grid-2 gap" id="analytics">
+      <div>
+        <h3 class="section-title">Pollution Levels</h3>
+        <canvas id="pollChart" height="220"></canvas>
+      </div>
+      <div>
+        <h3 class="section-title">Robot GPS Location</h3>
+        <div class="map-controls">
+          <label class="select-row">Map style
+            <select id="mapStyle">
+              <option value="osm" selected>OpenStreetMap</option>
+              <option value="sat">Satellite</option>
+            </select>
+          </label>
+        </div>
+        <div id="map" class="map"></div>
+        <div class="map-meta">
+          <span>Lat: <span id="latText">26.20000</span></span>
+          <span>Lng: <span id="lngText">80.00000</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Smart Dustbins -->
+    <section class="card" id="smart-dustbins">
+      <h3 class="section-title">Smart Dustbins</h3>
+      <div class="dustbin-row">
+        <div class="dustbin plants">
+          <span class="icon">🗑️</span>
+          <span>Plants Bin</span>
+          <div class="bin-fill" data-fill="30"><div class="fill-inner"></div></div>
+          <p class="fill-text">30% Filled</p>
+        </div>
+        <div class="dustbin plastic">
+          <span class="icon">🗑️</span>
+          <span>Plastic Bin</span>
+          <div class="bin-fill" data-fill="60"><div class="fill-inner"></div></div>
+          <p class="fill-text">60% Filled</p>
+        </div>
+        <div class="dustbin glass">
+          <span class="icon">🗑️</span>
+          <span>Glass Bin</span>
+          <div class="bin-fill" data-fill="90"><div class="fill-inner"></div></div>
+          <p class="fill-text">90% Filled</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Smarter Design feature diagram -->
+    <section class="form-function card">
+      <div class="container-narrow">
+        <h2>SMARTER DESIGN</h2>
+        <p>
+          It used to be generally accepted that pool cleaners were just big, boxy machines.
+          Engineers designed a robot with form that follows function. With an all‑new ergonomic design,
+          it’s easier to use than ever before.
+        </p>
+        <div class="diagram">
+          <div class="feature">MOTOR</div>
+          <div class="feature">SENSORS</div>
+          <div class="feature">CUTTER</div>
+          <div class="feature">BRUSH</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Notes -->
+    <section class="notes card">
+      <h3>The Aquabot Transformed</h3>
+      <p>
+        <strong>Meet the latest step in our journey</strong><br><br>
+        Progress drives everything at Aqua Products—new motors and drive systems deliver improved performance and higher energy efficiency.
+      </p>
+      <p>
+        State‑of‑the‑art DC motors and an ergonomic design reduce energy use up to 90% while improving the user experience.
+      </p>
+    </section>
+
+    <!-- Top Orchid Section + Video -->
+    <section class="top-section card">
+      <h2>Form Designed for Function</h2>
+      <p>
+        A new ergonomic design that follows function makes operation easier than ever before.
+      </p>
+    </section>
+
+    <section class="card">
+      <iframe
+        width="100%"
+        height="420"
+        src="https://www.youtube.com/embed/M5cno-qEhtU?autoplay=1&mute=1&loop=1&playlist=M5cno-qEhtU"
+        title="Aquabot Video"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen>
+      </iframe>
+    </section>
+
+    <!-- Plant animation -->
+    <section class="green-animation card">
+      <div class="plant-container">
+        <div class="plant"></div>
+      </div>
+    </section>
+
+    <!-- Dashboard Heading banner -->
+    <section class="dashboard-heading card">
+      CLEAN CONQUERED<br />
+      <span class="aquabot-name">Introducing the Aquabot Nebula™</span>
+    </section>
+
+    <!-- Feedback button -->
+    <button class="feedback">Feedback</button>
+  </main>
+
+  <!-- Footer -->
+  <footer class="app-footer" id="contact">
+    <p>© 2025 Your Company</p>
+    <script src="./script.js"></script>
+  </footer>
+</body>
+</html>

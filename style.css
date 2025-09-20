@@ -1,0 +1,211 @@
+:root{
+  --bg:#0b1020;
+  --surface:#101730;
+  --card:#141c3a;
+  --muted:#9aa4b2;
+  --text:#e6e9ef;
+  --accent:#6c8cff;
+  --accent-2:#7c5cff;
+  --good:#34d399;
+  --danger:#ef4444;
+  --ring: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background: radial-gradient(1200px 800px at 10% -10%, #1a2250 0%, transparent 60%) no-repeat,
+              radial-gradient(1200px 800px at 110% 20%, #1c274f 0%, transparent 50%) no-repeat,
+              var(--bg);
+  color:var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+  line-height:1.45;
+}
+
+/* Header */
+.app-header{
+  position:sticky; top:0; z-index:20;
+  backdrop-filter: blur(8px);
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+  border-bottom:1px solid rgba(255,255,255,.06);
+  display:flex; align-items:center; justify-content:space-between;
+  padding:12px 20px;
+}
+.brand{display:flex; gap:12px; align-items:center}
+.logo{font-size:22px}
+.title{margin:0; font-size:18px}
+.subtitle{margin:0; color:var(--muted); font-size:12px}
+.nav{display:flex; gap:16px}
+.nav a{color:var(--text); text-decoration:none; font-weight:600; font-size:14px; opacity:.85}
+.nav a:hover{opacity:1; text-decoration:underline}
+
+/* Layout */
+.container{max-width:1200px; margin:24px auto; padding:0 16px}
+.card{
+  background:linear-gradient(180deg, color-mix(in srgb, var(--card) 90%, transparent), var(--card));
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:14px; padding:16px;
+  box-shadow: 0 20px 50px rgba(0,0,0,.35);
+}
+.section-title{margin:0 0 10px 0; font-size:16px}
+.muted{color:var(--muted)}
+
+/* Hero */
+.hero{display:grid; grid-template-columns: 1.3fr .7fr; gap:16px; align-items:stretch}
+.hero-left .grid-3{display:grid; grid-template-columns: repeat(3,1fr); gap:12px}
+.hero-right{display:flex; flex-direction:column; gap:12px}
+.stat{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; min-height:120px}
+.stat .label{color:var(--muted); font-size:12px}
+.stat .value{font-size:28px; font-weight:800}
+.stat-good{outline:1px solid rgba(52,211,153,.2)}
+.stat-good .value{color:var(--good)}
+
+/* Panels */
+.panel{background:rgba(255,255,255,.02); border:1px solid rgba(255,255,255,.06); border-radius:12px; padding:12px}
+.panel-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:8px}
+.panel h4{margin:0; font-size:13px; font-weight:700}
+.panel-val{font-size:13px; color:var(--muted)}
+.progress{height:12px; border-radius:8px; background:rgba(255,255,255,.08); overflow:hidden}
+.bar{height:100%; width:0%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius:8px; transition:width .6s ease}
+
+/* Grid helpers */
+.grid-2{display:grid; grid-template-columns:1fr 1fr}
+.grid-3{display:grid; grid-template-columns:1fr 1fr 1fr}
+.gap{gap:16px}
+.space-top{margin-top:12px}
+
+/* Controls */
+.btn-row{display:flex; flex-wrap:wrap; gap:8px}
+.chip{
+  background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08); color:var(--text);
+  padding:8px 12px; border-radius:999px; cursor:pointer; font-weight:600; font-size:13px;
+}
+.chip.active{outline: var(--ring)}
+.btn{
+  background:rgba(255,255,255,.06); color:var(--text); border:1px solid rgba(255,255,255,.1);
+  padding:10px 14px; border-radius:10px; cursor:pointer; font-weight:700; transition:transform .15s ease;
+}
+.btn:hover{transform:translateY(-1px)}
+.primary{background: linear-gradient(180deg, var(--accent), #4c68ff); border-color: rgba(255,255,255,.12)}
+.purple{background: linear-gradient(180deg, #9a7bff, #7a5cff)}
+.danger{background: linear-gradient(180deg, #ff6b6b, #ef4444)}
+
+.switch{display:inline-flex; align-items:center; gap:10px; cursor:pointer}
+.switch input{display:none}
+.slider{
+  width:42px; height:24px; background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.12);
+  border-radius:999px; position:relative; display:inline-block;
+}
+.slider::after{
+  content:""; width:18px; height:18px; background:#fff; border-radius:50%;
+  position:absolute; left:3px; top:2.5px; transition:left .2s ease;
+}
+.switch input:checked + .slider{background: linear-gradient(180deg, var(--accent), var(--accent-2))}
+.switch input:checked + .slider::after{left:21px}
+.switch-label{font-size:13px; color:var(--muted)}
+
+.select-row{display:flex; gap:10px; align-items:center}
+select{
+  background:rgba(255,255,255,.06); color:var(--text);
+  border:1px solid rgba(255,255,255,.12); border-radius:8px; padding:8px 10px;
+}
+.info{margin:6px 0 0 0}
+
+/* Media + Chat */
+.media{display:flex; flex-direction:column; gap:10px; margin-bottom:14px}
+.media-box{
+  height:180px; border-radius:12px; background:
+    linear-gradient(180deg, rgba(108,140,255,.15), rgba(124,92,255,.15));
+  border:1px dashed rgba(255,255,255,.2);
+  display:flex; align-items:center; justify-content:center; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--muted);
+}
+.media-actions{display:flex; gap:8px}
+
+.chatbot{display:flex; flex-direction:column; gap:8px}
+.chat-header{font-weight:800; font-size:14px; color:var(--muted)}
+.chat-box{
+  height:160px; overflow:auto; border-radius:10px; padding:10px;
+  background:rgba(255,255,255,.02); border:1px solid rgba(255,255,255,.08);
+  font-size:14px;
+}
+.chat-input{display:flex; gap:8px}
+.chat-input input{
+  flex:1; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.1);
+  padding:10px 12px; border-radius:10px; color:var(--text);
+}
+
+/* Gallery */
+.gallery-row{display:flex; flex-wrap:wrap; gap:12px}
+.gallery-row img{width:280px; height:180px; object-fit:cover; border-radius:10px; border:1px solid rgba(255,255,255,.08)}
+
+/* Map */
+.map{height:280px; border-radius:12px; overflow:hidden; border:1px solid rgba(255,255,255,.08)}
+.map-meta{display:flex; gap:16px; margin-top:8px; color:var(--muted); font-size:13px}
+.map-controls{margin-bottom:8px}
+
+/* Dustbins */
+.dustbin-row{display:flex; gap:16px; flex-wrap:wrap; justify-content:space-between}
+.dustbin{
+  flex:1 1 240px; text-align:center; padding:14px; border-radius:12px; color:#fff; font-weight:700;
+  box-shadow: 0 4px 10px rgba(0,0,0,.25);
+}
+.dustbin .icon{font-size:22px; display:block}
+.dustbin.plants{background:#4caf50}
+.dustbin.plastic{background:#7f8c8d}
+.dustbin.glass{background:#87ceeb}
+.bin-fill{height:16px; border-radius:8px; margin-top:10px; background:rgba(255,255,255,.35); overflow:hidden}
+.fill-inner{height:100%; width:0; background:rgba(255,255,255,.95); border-radius:8px; transition:width .8s}
+.fill-text{margin-top:6px; font-size:14px; color:#fff}
+
+/* Form-function (Smarter Design) */
+.form-function h2{margin:0 0 8px 0}
+.container-narrow{max-width:800px; margin:0 auto}
+.diagram{display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-top:12px}
+.feature{
+  background:rgba(255,255,255,.12); padding:12px 16px; border-radius:12px; font-weight:700; min-width:120px;
+  transition:transform .2s, background-color .2s; cursor:pointer;
+}
+.feature:hover{transform:translateY(-4px); background:rgba(255,255,255,.2)}
+
+/* Notes */
+.notes p{margin:.5rem 0}
+
+/* Top Orchid section */
+.top-section{
+  text-align:center;
+  background: linear-gradient(180deg, #9a5bb9 0%, #8e4585 100%);
+}
+
+/* Video iframe */
+iframe{width:100%; border-radius:12px}
+
+/* Plant animation */
+.green-animation{display:flex; justify-content:center; align-items:center; height:260px}
+.plant-container{position:relative; width:50px; height:150px}
+.plant{width:10px; height:0; background:#4caf50; margin:0 auto; border-radius:5px; animation: grow 3s ease-in-out infinite alternate}
+@keyframes grow{0%{height:0} 100%{height:150px}}
+
+/* Dashboard Heading banner */
+.dashboard-heading{
+  text-align:center; font-size:28px; font-weight:800; letter-spacing:.5px;
+  color:#4CAF50; background:rgba(76,175,80,.12);
+}
+.dashboard-heading .aquabot-name{display:block; font-size:18px; font-weight:600; color:#2e7d32}
+
+/* Feedback button */
+.feedback{
+  display:block; margin:24px auto; padding:10px 16px; border-radius:10px;
+  background:#ff7f7f; color:#fff; font-weight:800; border:none; cursor:pointer; transition:transform .15s ease;
+}
+.feedback:hover{transform:scale(1.04)}
+
+/* Footer */
+.app-footer{margin:32px auto; text-align:center; color:var(--muted); font-size:13px}
+
+/* Responsive */
+@media (max-width: 900px){
+  .hero{grid-template-columns:1fr}
+  .grid-2{grid-template-columns:1fr}
+  .hero-left .grid-3{grid-template-columns:1fr}
+}
